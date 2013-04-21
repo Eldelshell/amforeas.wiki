@@ -75,6 +75,6 @@ This are the operators
 * Or
 
 ## Limitations
-Dynamic finders (as in Grails) are limited to a maximum of two columns. So you can't issue a query like findBy**Name**And**Age**And**Credit**Equals. So for more complex queries, you may use stored procedures or views.
+Dynamic finders (as in Grails) are limited to a maximum of two columns. So you can't issue a query like `findByNameAndAgeAndCreditEquals`. So for more complex queries, you may use stored procedures or views.
 
 For dynamic finders to work, you should use Camel Case
