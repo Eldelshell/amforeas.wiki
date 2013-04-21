@@ -22,3 +22,14 @@ Getting a hold on every database used today is almost impossible so we really ne
 ### Some common errors and how to fix them
 #### AttributeError: MyModel object has no attribute 'idCol' in Python API
 You created a class `MyModel` which extends from `jongo.JongoModel` but forgot to call the parent's init method: `jongo.JongoModel.__init__(self)`
+
+### Can I run Jongo in Windows
+Yes, with Cygwin try this:
+```
+$ /cygdrive/c/dev/Java/jdk/bin/java -Denvironment=demo -cp `cygpath -wp ./lib/jongo-jetty-X.X.jar:./lib/*:./etc` jongo.JongoJetty
+```
+Also, for Windows cmd, this works:
+```
+C:\dev\servers\jongo-jetty-X.X-demo\jongo-jetty-X.X>c:\dev\Java\jdk1.6.0_07\bin\
+java -Denvironment=demo -cp "lib\*;etc" jongo.JongoJetty
+```
