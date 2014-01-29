@@ -21,7 +21,6 @@ Jongo is divided in four projects:
 3. Execute mvn install
 
 ## IDE
-Jongo is pretty much IDE independent but I'm actively using NetBeans because of its great support for Maven.
 
 ## Demo
 To execute Jongo in demo mode and see what is capable of:
@@ -33,6 +32,9 @@ $ export MAVEN_OPTS="-Denvironment=demo"
 $ mvn tomcat:run
 $ curl -X GET "http://localhost:8080/jongo-as/demo1/users/1"
 ```
+
+### Eclipse
+You can also use the `Run as Java Application` option in Eclipse to execute the `jongo.JongoJetty` class in demo mode by adding, in _run configurations_, the _VM Argument_ `-Denvironment=demo`
 
 ## Packaging
 ### Jongo Standalone
