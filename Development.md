@@ -44,6 +44,11 @@ Go to the jongo-jetty project and execute `mvn assembly:assembly`. This will gen
 ### Jongo WAR
 Go to the jongo-as project and execute `mvn install`. This will generate a war file in the target directory. This war should be deployed in any container... at least it should work in Tomcat6+
 
+### Jongo Demo
+Unzip the `jongo-jetty-demo-VERSION.zip` and execute the jongo script `bash jongo.sh demo`. Now try calling the following URL from your browser: `http://localhost:8080/jongo/demo1/maker`
+
+This should generate a demostration database in memory. Navigate to the test application in `http://localhost:8080/cidb/` to check out a SPA web application made with ExtJS.
+
 # Developing for Unsupported Databases
 If you have access to an unsupported database, you can help us out by writting support for it. This is very easy, clone the jongo project and go to the `jongo/jongo-core/src/main/java/jongo/sql/dialect` directory or package. Let's see, for example, the MSSQLDialect.java file which provides support for MS-SQL.
 
