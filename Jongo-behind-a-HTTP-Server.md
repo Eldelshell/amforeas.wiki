@@ -18,7 +18,7 @@ curl "http://server:8080/jongo/db/foo/0"
 
 ## Setting up Apache
 
-###Enable the modules for Apache mod_proxy and mod_proxy_http
+### Enable the modules for Apache mod_proxy and mod_proxy_http
 
 ```bash
 $ a2enmod mod_proxy
