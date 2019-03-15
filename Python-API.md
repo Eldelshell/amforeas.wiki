@@ -1,4 +1,4 @@
-#A simple API for Python to work with a Jongo Backend.
+# A simple API for Python to work with a Jongo Backend.
 
 Python classes have this property called ```__dict__``` which makes handling prototypes almost as easy as with `JavaScript`. In the _extras/python_ folder of jongo, you'll find two Python scripts.
 
