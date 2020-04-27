@@ -1,35 +1,32 @@
-### Does Jongo support different application servers like Tomcat?
-Yes. The only problem is that it won't be able to use the container datasources. To connect to a database you must modify the jongo.properties file inside the WAR.
+### Does Amforeas support different application servers like Tomcat?
+Yes. The only problem is that it won't be able to use the container datasources. To connect to a database you must modify the amforeas.properties file inside the WAR.
 
-### Can I deploy Jongo in any PaaS provider like Jelastic?
+### Can I deploy Amforeas in any PaaS provider like Jelastic?
 Yes, with a little tweaking thought.
 
-### Can I deploy Jongo in GAE (Google Applications Engine) ?
-On the works
-
 ### How can I hide tables from users?
-Jongo delegates the responsibility of access control to the RDBMS. So to limit access to some resources on the database, use GRANTs or READ ONLY tables.
+Amforeas delegates the responsibility of access control to the RDBMS. So to limit access to some resources on the database, use GRANTs or READ ONLY tables.
 
 ### Can I run stored procedures?
 Yes, and functions.
 
-### Can I execute free queries with Jongo?
-No, you can't give Jongo a query like `SELECT * FROM foo`, since this would be a major security hole. If you need more complex queries than accessing resources, use the tools provided by your RDBMS: triggers, views, stored procedures, functions, etc.
+### Can I execute free queries?
+No, you can't give Amforeas a query like `SELECT * FROM foo`, since this would be a major security hole. If you need more complex queries than accessing resources, use the tools provided by your RDBMS: triggers, views, stored procedures, functions, etc.
 
 ### My RDBMS is not supported, when will it be?
-Getting a hold on every database used today is almost impossible so we really need your help. If you're using an unsupported database you can help by developing database configurations which can be later added to the main jongo distribution.
+Getting a hold on every database used today is almost impossible so we really need your help. If you're using an unsupported database you can help by developing database configurations which can be later added to the main distribution.
 
 ### Some common errors and how to fix them
 #### AttributeError: MyModel object has no attribute 'idCol' in Python API
-You created a class `MyModel` which extends from `jongo.JongoModel` but forgot to call the parent's init method: `jongo.JongoModel.__init__(self)`
+You created a class `MyModel` which extends from `amforeas.AmforeasModel` but forgot to call the parent's init method: `amforeas.AmforeasModel.__init__(self)`
 
-### Can I run Jongo in Windows
+### Can I run Amforeas in Windows
 Yes, with Cygwin try this:
 ```
-$ /cygdrive/c/dev/Java/jdk/bin/java -Denvironment=demo -cp `cygpath -wp ./lib/jongo-jetty-X.X.jar:./lib/*:./etc` jongo.JongoJetty
+$ /cygdrive/c/dev/Java/jdk/bin/java -Denvironment=demo -cp `cygpath -wp ./lib/amforeas-jetty-X.X.jar:./lib/*:./etc` amforeas.AmforeasJetty
 ```
 Also, for Windows cmd, this works:
 ```
-C:\dev\servers\jongo-jetty-X.X-demo\jongo-jetty-X.X>c:\dev\Java\jdk1.6.0_07\bin\
-java -Denvironment=demo -cp "lib\*;etc" jongo.JongoJetty
+C:\dev\servers\amforeas-jetty-X.X-demo\amforeas-jetty-X.X>c:\dev\Java\jdk1.6.0_07\bin\
+java -Denvironment=demo -cp "lib\*;etc" amforeas.AmforeasJetty
 ```
