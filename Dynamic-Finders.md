@@ -11,7 +11,7 @@ A dynamic finder must follow this style and use Camel Case to separate the diffe
 Some examples:
 
 ```
-http://.../jongo/demo1/dynamic/user/findByNameEquals?args=foo
+http://.../amforeas/demo1/dynamic/user/findByNameEquals?args=foo
 ```
 
 ```sql
@@ -19,7 +19,7 @@ SELECT * FROM user WHERE name = foo
 ```
 
 ```
-http://.../jongo/demo1/dynamic/user/findAllByNameLike?args=foo
+http://.../amforeas/demo1/dynamic/user/findAllByNameLike?args=foo
 ```
 
 ```sql
@@ -27,7 +27,7 @@ SELECT * FROM user WHERE name LIKE foo
 ```
 
 ```
-http://.../jongo/demo1/dynamic/user/findByNameEqualsAndAgeEquals?args=foo&args=30
+http://.../amforeas/demo1/dynamic/user/findByNameEqualsAndAgeEquals?args=foo&args=30
 ```
 
 ```sql
@@ -35,7 +35,7 @@ SELECT * FROM user WHERE name LIKE foo AND age = 30
 ```
 
 ```
-http://.../jongo/demo1/dynamic/user/findByNameLikeAndAgeGreaterThanEquals?args=foo&args=30
+http://.../amforeas/demo1/dynamic/user/findByNameLikeAndAgeGreaterThanEquals?args=foo&args=30
 ```
 
 ```sql
@@ -43,7 +43,7 @@ SELECT * FROM user WHERE name LIKE foo AND age >= 30
 ```
 
 ```
-http://.../jongo/demo1/dynamic/user/findAllByBirthIsNull
+http://.../amforeas/demo1/dynamic/user/findAllByBirthIsNull
 ```
 
 ```sql
