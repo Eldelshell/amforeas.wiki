@@ -1,8 +1,8 @@
 ### Does Amforeas support different application servers like Tomcat?
 Yes. The only problem is that it won't be able to use the container datasources. To connect to a database you must modify the amforeas.properties file inside the WAR.
 
-### Can I deploy Amforeas in any PaaS provider like Jelastic?
-Yes, with a little tweaking thought.
+### Can I deploy Amforeas in any PaaS?
+Yes, check out the Dockerfile's [here](https://github.com/Eldelshell/amforeas/tree/master/extras/docker)
 
 ### How can I hide tables from users?
 Amforeas delegates the responsibility of access control to the RDBMS. So to limit access to some resources on the database, use GRANTs or READ ONLY tables.
@@ -27,6 +27,6 @@ $ /cygdrive/c/dev/Java/jdk/bin/java -Denvironment=demo -cp `cygpath -wp ./lib/am
 ```
 Also, for Windows cmd, this works:
 ```
-C:\dev\servers\amforeas-jetty-X.X-demo\amforeas-jetty-X.X>c:\dev\Java\jdk1.6.0_07\bin\
-java -Denvironment=demo -cp "lib\*;etc" amforeas.AmforeasJetty
+C:\dev\servers\amforeas-jetty-X.X-demo\amforeas-demo>c:\dev\Java\jdk\bin\
+java -cp "lib\*;etc" amforeas.AmforeasJetty
 ```
