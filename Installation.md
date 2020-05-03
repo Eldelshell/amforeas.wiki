@@ -5,66 +5,83 @@ Although Amforeas, as any Java application, can run in any operating system, thi
 You'll need the latest Java 11 JRE or install the one with your distribution.
 
 ## Installation from Distribution
-Installation is pretty simple. Just download the latest distribution ZIP file and unzip it wherever you want. That's it. Really!
+Installation is pretty simple. Just download the [latest distribution ZIP](https://github.com/Eldelshell/amforeas/releases) file and unzip it wherever you want.
 
 ## Configuration
-First, open the file `${AMFOREAS_HOME}/etc/jetty.xml` and change the line:
-```xml
-<Set name="war">src/main/webapp/</Set>
-<Set name="war">webapp/</Set>
-```
-Open the file `${AMFOREAS_HOME}/etc/amforeas.properties` and add the configuration for your database. You have a few examples there which you can use as model. Let's do it a for a single MySQL database:
+
+Amforeas is configured by setting properties this way:
+
+* Default properties file: `amforeas.properties` file in `${AMFOREAS_HOME}/etc/amforeas.properties`
+* Custom properties file: `-Damforeas.properties.file=myproperties.properties`
+* Java options: `-Damforeas.server.http.port=8080`
+* Environment variables: `AMFOREAS_SERVER_HTTP_PORT=8080`
+
+This means an environment variable will override all of the others.
+
+For all configuration options, check the [reference file](https://github.com/Eldelshell/amforeas/blob/master/amforeas-core/src/main/resources/amforeas.properties)
+
+## Configure a single MySQL database:
 
 ```
-amforeas.database.list=foo_schema
-amforeas.foo_schema.jdbc.driver=com.mysql.jdbc.Driver
-amforeas.foo_schema.jdbc.username=foo
-amforeas.foo_schema.jdbc.password=pass4foo
-amforeas.foo_schema.jdbc.url=jdbc:mysql://mysql-server-01:3306/foo_schema
+amforeas.database.list=my_sql_alias
+amforeas.my_sql_alias.jdbc.driver=MySQL
+amforeas.my_sql_alias.jdbc.username=foo
+amforeas.my_sql_alias.jdbc.password=pass4foo
+amforeas.my_sql_alias.jdbc.database=foo_schema
+amforeas.my_sql_alias.jdbc.host=mysql-server-01
+amforeas.my_sql_alias.jdbc.port=3306
+
+# You can use a custom JDBC URL for advanced connection options
+amforeas.my_sql_alias.jdbc.url=jdbc:mysql://mysql-server-01:3306/foo_schema&ssl=true
+```
+
+This will publish this alias and now you can:
+
+```bash
+$curl "http://localhost:8080/amforeas/my_sql_alias"
 ```
 
 Make sure the user has the right permissions.
 
-#### Multiple databases/schemas
+## Multiple databases/schemas
 You can register different databases/schemas and amforeas will publish them. In this case, two different databases and schemas:
 
 ```
-amforeas.database.list=foo_schema,schema2
+amforeas.database.list=foo, bar
 
-amforeas.foo_schema.jdbc.driver=com.mysql.jdbc.Driver
-amforeas.foo_schema.jdbc.username=foo
-amforeas.foo_schema.jdbc.password=pass4foo
-amforeas.foo_schema.jdbc.url=jdbc:mysql://mysql-server-01:3306/foo_schema
+amforeas.foo.jdbc.driver=MySQL
+amforeas.foo.jdbc.username=foo
+amforeas.foo.jdbc.password=pass4foo
+amforeas.foo.jdbc.url=jdbc:mysql://mysql-server-01:3306/foo_schema
 
-amforeas.bar_schema.jdbc.driver=com.mysql.jdbc.Driver
-amforeas.bar_schema.jdbc.username=foo
-amforeas.bar_schema.jdbc.password=pass4foo
-amforeas.bar_schema.jdbc.url=jdbc:mysql://mysql-server-02:3306/bar_schema
+amforeas.bar.jdbc.driver=PostgreSQL
+amforeas.bar.jdbc.username=bar
+amforeas.bar.jdbc.password=pass4bar
+amforeas.bar.jdbc.url=jdbc:postgresql://pgsql-server-01:5432/my_database?currentSchema=my_schema&ssl=true
 ```
 
-Now, with Amforeas we can't distribute every JDBC Driver out there, so you'll need to download the latest for your RDBMS. Checkout the JDBCSupport page to find links to the supported drivers.
+```bash
+$curl "http://localhost:8080/amforeas/foo"
+$curl "http://localhost:8080/amforeas/bar"
+```
 
-Once you've downloaded the driver (in this case, the mysql-connector-java-5.1.18.jar) copy it to `${AMFOREAS_HOME}/lib/`
+## JDBC Drivers
 
-## Start it up
+We can't distribute every JDBC Driver out there, so you'll need to download the latest for your RDBMS.
+
+Once you've downloaded the driver copy the .jar file to `${AMFOREAS_HOME}/lib/`
+
+# Start it up
 Go to ${AMFOREAS_HOME} and execute the script
-```
-$ chmod 766 amforeas
-$./amforeas start
-```
-
-## Your first request
-You've configured amforeas. Now you're ready to perform your first request:
 
 ```
-$curl "http://localhost:8080/amforeas/foo_schema/Book/1"
+$./amforeas.sh start
+or
+$ export AMFOREAS_SERVER_HTTP_PORT=8080 ; ./amforeas.sh start
+or
+$./amforeas.sh start [myproperties.properties]
 ```
 
-Or in case of multiple databases/schemas:
+# Docker/Podman
 
-```
-$curl "http://localhost:8080/amforeas/foo_schema/Book"
-$curl "http://localhost:8080/amforeas/bar_schema/Car"
-```
-
-If you receive a bunch of JSON data representing the object Book with id 1 you're done.
+To run Amforeas in a docker/podman container we provide a [Dockerfile](https://github.com/Eldelshell/amforeas/blob/master/extras/docker/Dockerfile) and instructions in it.
