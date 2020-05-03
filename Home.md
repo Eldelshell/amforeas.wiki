@@ -1,1 +1,1 @@
-Welcome to the jongo wiki!
+Welcome to the Amphoreas wiki!
