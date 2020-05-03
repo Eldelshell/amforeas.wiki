@@ -7,9 +7,9 @@ We are going to assume that you're running Amforeas and your HTTP server in the 
 2. Set up your database configuration
 3. Start Amforeas
 
-Try doing a request directly to test everything is working fine with Jongo:
+Try doing a request directly to test everything is working fine:
 ```bash
-curl "http://server:8080/amforeas/db/foo/0"
+curl "http://server:8080/amforeas/stats"
 ```
 
 ## Setting up Apache
