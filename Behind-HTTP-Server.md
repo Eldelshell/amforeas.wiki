@@ -1,4 +1,4 @@
-Even though Amphoreas provides an easy way to publish a web-app, you might want to only use its webservices and provide access to your application by an HTTP server. This setup will be very important for your AJAX applications to be able to communicate with Amforeas.
+Even though Amforeas provides an easy way to publish a web-app, you might want to only use its webservices and provide access to your application by an HTTP server. This setup will be very important for your AJAX applications to be able to communicate with Amforeas.
 
 ## Setting up
 We are going to assume that you're running Amforeas and your HTTP server in the same machine, although this is not mandatory as you will see later.
