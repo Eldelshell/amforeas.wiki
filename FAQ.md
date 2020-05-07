@@ -5,7 +5,9 @@ Yes. The only problem is that it won't be able to use the container datasources.
 Yes, check out the Dockerfile's [here](https://github.com/Eldelshell/amforeas/tree/master/extras/docker)
 
 ### How can I hide tables from users?
-Amforeas delegates the responsibility of access control to the RDBMS. So to limit access to some resources on the database, use GRANTs or READ ONLY tables.
+Amforeas provides some access control but it's better to delegate the responsibility of access control to the RDBMS using GRANTs or READ ONLY tables.
+
+Checkout the [ACL](https://github.com/Eldelshell/amforeas/wiki/Access-Control-Lists) wiki page to learn how to configure amforeas access control.
 
 ### Can I run stored procedures?
 Yes, and functions.
