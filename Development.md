@@ -14,6 +14,7 @@ Amforeas is divided as maven modules:
 * amforeas-jersey is the project for jersey 2.x stuff
 * amforeas-war generates a war for EAS servers like Tomcat or Wildfly
 * amforeas-demo generates a demo backend with an in-memory database to test
+* amforeas-client is the project for the Java client library
 
 ## Usefull Maven targets
 
