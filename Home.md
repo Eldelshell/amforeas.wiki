@@ -1,1 +1,1 @@
-Welcome to the Amphoreas wiki!
+Welcome to the Amforeas wiki!
