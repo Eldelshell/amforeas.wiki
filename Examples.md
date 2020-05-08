@@ -41,6 +41,59 @@ curl "http://localhost:8080/amforeas/demo1/user/dynamic/findAllByAgeOrAge?values
 curl "http://localhost:8080/amforeas/demo1/user/dynamic/findAllByAgeBetween?values=18&values=100"
 ```
 
+### Modifiers
+
+Amforeas requests can accept modifiers to filter, sort or limit data.
+
+#### Limit & Paging
+
+By using `LIMIT` and `OFFSET` parameters, you can limit the number of records to retrieve:
+
+```
+GET amforeas/demo1/user/age/30?limit=25&offset=25
+```
+
+Will return records from rows 25 to 50.
+
+You can also use the convenient `PAGE` parameter:
+
+```
+GET amforeas/demo1/user/age/30?page=2
+```
+
+By default, the page size is of 25. This value can be configured with the `amforeas.server.page.size` key or can be set on each request:
+
+```
+GET amforeas/demo1/user/age/30?page=2&pageSize=100
+```
+Again, by default, `pageSize` has a maximum value of 500 which can also be configured with the `amforeas.server.page.size.max` key.
+
+#### Ordering
+
+Basically translate to SQL `ORDER BY` queries. For example:
+
+```
+GET amforeas/demo1/user/age/30?sort=age&dir=asc
+```
+
+As with SQL, only `asc` and `desc` are possible.
+
+#### Columns
+
+Also, read requests can be limited to a certain number of columns using the `COLUMNS` parameter. By default, Amforeas will retrieve all columns (`SELECT *`) but this can be limited. For example:
+
+```
+GET amforeas/demo1/user/age/30?columns=name,age,birthday
+```
+
+Putting it all together:
+
+```
+GET amforeas/demo1/user/age/30?columns=name,age,birthday&page=1&pageSize=30&sort=name&dir=desc
+```
+
+If you want more complex queries, try with stored procedures or functions.
+
 ## Stored Procedures & Functions
 You can call stored procedures or functions with the `/database/call/myFunction` URI:
 
