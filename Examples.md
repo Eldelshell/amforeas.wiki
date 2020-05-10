@@ -18,15 +18,28 @@ curl -X POST -d '{"name":"foo user", "age":30, "credit":45.0, "birthday":"1979-1
 ## Query the user table
 There are three different ways to obtain a registry from the user table.
 
-### By resource
+### By resource primary key (id)
 ```bash
 curl "http://localhost:8080/amforeas/demo1/user/0"
+```
+
+If the primary key for the resource is not `id`, add the `Primary-Key` header:
+
+```bash
+curl -H "Primary-Key: users_id" "http://localhost:8080/amforeas/demo1/user/0"
+```
+
+## By resource value
+
+```bash
 curl "http://localhost:8080/amforeas/demo1/user/id/0"
 curl "http://localhost:8080/amforeas/demo1/user/name/foo%20bar"
 curl "http://localhost:8080/amforeas/demo1/user/age/30"
 ```
 
-This queries will return the first result obtained.
+This queries will return all the results that match (name = 'foo bar' or age = 30) ordered by the primary key. If the primary key for the resource is not `id`, add the `Primary-Key` header.
+
+
 
 ### By Grails style dynamic finders
 
@@ -106,9 +119,11 @@ curl -X POST -d '[]' -H "Accept: application/json" /
 Here we are calling a function which doesn't need any parameters. If the function defines the usage of parameters you can pass them following the JSON format:
 
 ```bash
-curl -X POST -d '[{"value":2010, "name":"year", "outParameter":false, "type":"INTEGER", "index":1},]' -H "Accept: application/json" /
--H "Content-Type: application/json" /
-"http://localhost:8080/amforeas/demo1/call/myFunctionWithParams"
+curl -X POST \
+  -d '[{"value":2010, "name":"year", "outParameter":false, "type":"INTEGER", "index":1},]' \
+  -H "Accept: application/json" /
+  -H "Content-Type: application/json" /
+  "http://localhost:8080/amforeas/demo1/call/myFunctionWithParams"
 ```
 
 This format is really simple and needs of five fields:
